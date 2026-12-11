@@ -645,7 +645,8 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 		.wheel-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start;}
 		.wheel-column {display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;text-align:center;}
 		.wheel-column label {font-size:.73rem;color:var(--ink-soft);font-weight:750;}
-		.wheel-step {height:30px;width:100%;font-size:1rem;}
+		.wheel-step {height:30px;width:100%;font-size:1rem;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+		.wheel-step.is-held {background:var(--brand-100);border-color:var(--brand-500);box-shadow:inset 0 0 0 1px var(--brand-500);}
 		.wheel-shell {position:relative;isolation:isolate;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--field-bg);}
 		.wheel-shell::after {content:"";position:absolute;z-index:2;inset:50% 3px auto;height:40px;transform:translateY(-50%);
 			border:1px solid var(--brand-500);border-radius:8px;pointer-events:none;}
@@ -790,7 +791,7 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 						<button type="button" class="wheel-step" data-wheel="2" data-change="1" aria-label="Aumentar segundos">▼</button>
 					</div>
 				</div>
-				<p class="picker-help">Deslize o dedo ou role com o mouse. Você também pode clicar nos números ou utilizar as setas do teclado.</p>
+				<p class="picker-help">Deslize o dedo ou role com o mouse. Mantenha uma seta pressionada para avançar ou retroceder continuamente.</p>
 			</section>
 		</div>
 		<div class="picker-actions">
@@ -1059,11 +1060,12 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 				if(mode!=='time'||!dialog.open) return;
 				time[i]=value;el.setAttribute('aria-valuenow',String(value));el.setAttribute('aria-valuetext',pad(value));
 				for(const child of el.children) child.classList.toggle('is-current',Number(child.dataset.value)===value);
-				dialog.querySelectorAll('[data-wheel="'+i+'"]').forEach(b=>{b.disabled=Number(b.dataset.change)<0?value===0:value===limits[i];});
 				preview();
 			}
 			function moveWheel(i,v) {
-				const el=wheelNodes[i];el.scrollTop=clamp(v,0,limits[i])*rowHeight;syncWheel(i);
+				const el=wheelNodes[i], cycle=limits[i]+1;
+				const circular=((v%cycle)+cycle)%cycle;
+				el.scrollTop=circular*rowHeight;syncWheel(i);
 			}
 			wheelNodes.forEach((wheel,i)=>{
 				for(let n=0;n<=limits[i];n++){
@@ -1077,7 +1079,56 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 					else if(e.key==='Home'||e.key==='End'){e.preventDefault();moveWheel(i,e.key==='Home'?0:limits[i]);}
 				});
 			});
-			dialog.querySelectorAll('.wheel-step').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.wheel);moveWheel(i,time[i]+Number(b.dataset.change));}));
+			// A pressão contínua funciona com mouse, toque e teclado; cada coluna é circular.
+			let holdTimer = null, holdButton = null, holdCount = 0;
+			function stopHold() {
+				if(holdTimer !== null) clearTimeout(holdTimer);
+				holdTimer = null;
+				if(holdButton) holdButton.classList.remove('is-held');
+				holdButton = null;holdCount = 0;
+			}
+			function stepButton(button) {
+				const i=Number(button.dataset.wheel);
+				moveWheel(i,time[i]+Number(button.dataset.change));
+			}
+			function startHold(button) {
+				stopHold();
+				if(!dialog.open||mode!=='time') return;
+				holdButton=button;holdCount=0;button.classList.add('is-held');
+				stepButton(button);
+				function repeatStep() {
+					if(holdButton!==button||!dialog.open||mode!=='time'){stopHold();return;}
+					stepButton(button);holdCount++;
+					holdTimer=setTimeout(repeatStep,holdCount>=10?70:120);
+				}
+				holdTimer=setTimeout(repeatStep,360);
+			}
+			dialog.querySelectorAll('.wheel-step').forEach(b=>{
+				b.addEventListener('contextmenu',e=>e.preventDefault());
+				b.addEventListener('pointerdown',e=>{
+					if(e.button!==0||e.isPrimary===false) return;
+					e.preventDefault();b.focus({preventScroll:true});
+					try {b.setPointerCapture(e.pointerId);} catch (_) {}
+					startHold(b);
+				});
+				for(const name of ['pointerup','pointercancel','lostpointercapture','blur']) {
+					b.addEventListener(name,()=>{if(holdButton===b)stopHold();});
+				}
+				b.addEventListener('keydown',e=>{
+					if(e.key!==' '&&e.key!=='Enter') return;
+					e.preventDefault();if(!e.repeat&&holdButton!==b)startHold(b);
+				});
+				b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(holdButton===b)stopHold();}});
+				// Cliques assistivos sem pointerdown; evita duplicar o passo de um clique comum.
+				b.addEventListener('click',e=>{if(e.detail===0&&holdButton!==b&&dialog.open&&mode==='time')stepButton(b);});
+			});
+			window.addEventListener('pointerup',stopHold);
+			window.addEventListener('pointercancel',stopHold);
+			window.addEventListener('blur',stopHold);
+			document.addEventListener('visibilitychange',()=>{if(document.hidden)stopHold();});
+			dialog.addEventListener('cancel',stopHold);
+			dialog.addEventListener('close',stopHold);
+
 			function openPicker(kind,source) {
 				mode=kind;opener=source;
 				$('pickerDate').hidden=kind!=='date';$('pickerTime').hidden=kind!=='time';
