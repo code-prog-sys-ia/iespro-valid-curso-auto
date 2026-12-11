@@ -599,6 +599,75 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 		}
 		@media (prefers-reduced-motion:reduce) {*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
 
+	
+		/* Seletores de data e hora — calendário e roletas acessíveis */
+		.picker-launch {
+			position:absolute;left:7px;top:50%;transform:translateY(-50%);display:grid;place-items:center;
+			width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--brand-100);
+			color:var(--brand-700);cursor:pointer;z-index:1;
+		}
+		.picker-launch svg {width:19px;height:19px;}
+		:root[data-theme="dark"] .picker-launch {color:#a7d7ff;}
+		.picker-launch:hover {border-color:var(--brand-500);background:var(--surface);}
+		.picker-launch + input[type="text"] {padding-left:52px;}
+		.picker-launch + input[readonly] {cursor:pointer;caret-color:transparent;}
+		.iespro-picker {position:fixed;inset:0;margin:auto;width:min(444px,calc(100vw - 24px));max-width:none;
+			max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:23px;
+			background:var(--surface);color:var(--ink);box-shadow:0 30px 80px #09182b70;overflow:auto;}
+		.iespro-picker::backdrop {background:#0b1c36b5;backdrop-filter:blur(5px);}
+		.picker-head {position:relative;overflow:hidden;padding:23px 56px 20px 23px;color:white;
+			background:radial-gradient(ellipse at 100% 100%,#34a9b655,transparent 65%),linear-gradient(115deg,#142b55,#224d88,#176a7c);}
+		.picker-head::after {content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff50;
+			border-radius:32px;transform:rotate(45deg);right:-105px;bottom:-130px;pointer-events:none;}
+		.picker-kicker {margin:0 0 6px;font-size:.67rem;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:#cbe6fa;}
+		.picker-head h2 {margin:0;font-size:1.35rem;line-height:1.2;color:white;}
+		.picker-head p:not(.picker-kicker) {margin:7px 0 0;color:#e1f0fc;font-size:.85rem;line-height:1.45;}
+		.picker-close {position:absolute;top:13px;right:13px;width:36px;height:36px;border-radius:11px;border:1px solid #ffffff70;
+			background:#fff0f2;color:#a21d39;font-size:1.4rem;line-height:1;cursor:pointer;}
+		.picker-main {padding:20px 22px 0;}
+		.picker-main [hidden] {display:none!important;}
+		.picker-preview {display:block;text-align:center;background:var(--brand-100);border:1px solid var(--line);border-radius:13px;
+			padding:10px 14px;margin:0 0 17px;color:var(--ink);font-weight:750;font-size:1.4rem;letter-spacing:.025em;font-variant-numeric:tabular-nums;}
+		.calendar-controls {display:grid;grid-template-columns:36px 1fr minmax(70px,.65fr) 36px;gap:6px;align-items:center;margin-bottom:14px;}
+		.calendar-controls select {width:100%;min-width:0;padding:9px 5px;border:1px solid var(--line);
+			border-radius:9px;background:var(--field-bg);color:var(--ink);font:inherit;font-size:.86rem;font-weight:650;min-height:39px;}
+		.picker-nav,.wheel-step {display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;
+			background:var(--field-bg);color:var(--ink);cursor:pointer;font-size:1.25rem;font-weight:650;line-height:1;}
+		.picker-nav {width:36px;height:39px;}
+		.picker-nav:disabled,.wheel-step:disabled {opacity:.45;cursor:not-allowed;}
+		.calendar-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+		.calendar-week {text-align:center;font-size:.69rem;color:var(--ink-faint);padding:4px 0 7px;font-weight:700;}
+		.calendar-day {min-width:0;aspect-ratio:1.06;border:1px solid transparent;background:var(--field-bg);color:var(--ink);
+			border-radius:10px;font-size:.95rem;font-weight:650;cursor:pointer;}
+		.calendar-day:hover {border-color:var(--brand-500);}
+		.calendar-day[aria-pressed="true"] {background:linear-gradient(130deg,#245392,#177b87);color:white;border-color:#176a83;box-shadow:0 3px 9px #1e608d30;}
+		.calendar-day.is-today:not([aria-pressed="true"]) {border-color:var(--brand-500);color:var(--ink);}
+		.wheel-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start;}
+		.wheel-column {display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;text-align:center;}
+		.wheel-column label {font-size:.73rem;color:var(--ink-soft);font-weight:750;}
+		.wheel-step {height:30px;width:100%;font-size:1rem;}
+		.wheel-shell {position:relative;isolation:isolate;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--field-bg);}
+		.wheel-shell::after {content:"";position:absolute;z-index:2;inset:50% 3px auto;height:40px;transform:translateY(-50%);
+			border:1px solid var(--brand-500);border-radius:8px;pointer-events:none;}
+		.wheel-scroll {height:200px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;
+			touch-action:pan-y;padding-block:80px;outline-offset:-3px;font-variant-numeric:tabular-nums;}
+		.wheel-scroll::-webkit-scrollbar {display:none;}
+		.wheel-number {height:40px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;
+			font-size:1.1rem;font-weight:550;color:var(--ink-faint);cursor:pointer;user-select:none;}
+		.wheel-number.is-current {color:var(--ink);font-size:1.38rem;font-weight:800;background:var(--brand-100);}
+		.picker-help {margin:14px 0 0;color:var(--ink-faint);font-size:.78rem;line-height:1.45;text-align:center;}
+		.picker-actions {display:flex;gap:10px;align-items:stretch;padding:18px 22px 22px;}
+		.picker-actions .btn-primary {flex:1;min-width:0;width:auto;}
+		.picker-cancel {background:var(--field-bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+			font-weight:650;padding:10px 15px;cursor:pointer;}
+		@media(max-width:400px) {
+			.picker-main{padding:17px 15px 0;}
+			.picker-actions{padding:15px 15px 18px;}
+			.calendar-grid{gap:3px;}
+			.calendar-day{font-size:.86rem;border-radius:8px;}
+			.wheel-grid{gap:6px;}
+		}
+
 	</style>
 <script>
 		try { document.documentElement.dataset.theme = localStorage.getItem('iespro-certificados-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) {}
@@ -629,29 +698,29 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 				<div class="field">
 					<label for="dataDigitada">Data do certificado</label>
 					<div class="field__control">
-						<span class="field__icon">
+						<button type="button" class="picker-launch" id="openDatePicker" aria-label="Abrir calendário" title="Abrir calendário" aria-haspopup="dialog">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="7.5" y1="2.5" x2="7.5" y2="6.5"/><line x1="16.5" y1="2.5" x2="16.5" y2="6.5"/></svg>
-						</span>
-						<input type="text" id="dataDigitada" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" required />
+						</button>
+						<input type="text" id="dataDigitada" readonly inputmode="none" aria-haspopup="dialog" pattern="\d{2}/\d{2}/\d{4}" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" required />
 						<button type="button" class="field__clear" aria-label="Limpar data" id="limpar_data" onclick="limpar_data()">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
 						</button>
 					</div>
-					<span class="field__hint">Formato: DD/MM/AAAA</span>
+					<span class="field__hint">Toque no campo ou no calendário para selecionar a data.</span>
 				</div>
 
 				<div class="field">
 					<label for="horaDigitada">Hora do certificado</label>
 					<div class="field__control">
-						<span class="field__icon">
+						<button type="button" class="picker-launch" id="openTimePicker" aria-label="Selecionar horário por rolagem" title="Selecionar horário" aria-haspopup="dialog">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-						</span>
-						<input type="text" id="horaDigitada" inputmode="numeric" pattern="\d{2}:\d{2}:\d{2}" maxlength="8" placeholder="hh:mm:ss" autocomplete="off" required />
+						</button>
+						<input type="text" id="horaDigitada" readonly inputmode="none" aria-haspopup="dialog" pattern="\d{2}:\d{2}:\d{2}" maxlength="8" placeholder="hh:mm:ss" autocomplete="off" required />
 						<button type="button" class="field__clear" aria-label="Limpar hora" id="limpar_hora" onclick="limpar_hata()">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
 						</button>
 					</div>
-					<span class="field__hint">Formato: HH:MM:SS</span>
+					<span class="field__hint">Toque no campo ou no relógio para escolher horas, minutos e segundos.</span>
 				</div>
 
 				<button type="button" class="btn-primary" onclick="ValidarCodigo()">
@@ -680,6 +749,55 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 			</div>
 		</div>
 	</div>
+
+	<dialog id="iesproDateTimePicker" class="iespro-picker" aria-labelledby="pickerTitle">
+		<div class="picker-head">
+			<p class="picker-kicker">IESPRO · Certificação institucional</p>
+			<h2 id="pickerTitle">Selecionar data</h2>
+			<p id="pickerSubtitle">Escolha o mês, o ano e o dia.</p>
+			<button type="button" class="picker-close" id="pickerClose" aria-label="Fechar seletor">×</button>
+		</div>
+		<div class="picker-main">
+			<output class="picker-preview" id="pickerPreview" aria-live="polite"></output>
+			<section id="pickerDate">
+				<div class="calendar-controls">
+					<button type="button" class="picker-nav" id="pickerPrev" aria-label="Mês anterior">‹</button>
+					<select id="pickerMonth" aria-label="Selecionar mês"></select>
+					<select id="pickerYear" aria-label="Selecionar ano"></select>
+					<button type="button" class="picker-nav" id="pickerNext" aria-label="Próximo mês">›</button>
+				</div>
+				<div class="calendar-grid" id="pickerCalendar" aria-label="Dias do mês"></div>
+				<p class="picker-help">Selecione o dia no calendário e confirme a data.</p>
+			</section>
+			<section id="pickerTime" hidden>
+				<div class="wheel-grid">
+					<div class="wheel-column">
+						<label id="pickerWheelLabel0">Horas</label>
+						<button type="button" class="wheel-step" data-wheel="0" data-change="-1" aria-label="Diminuir horas">▲</button>
+						<div class="wheel-shell"><div class="wheel-scroll" id="pickerWheel0" tabindex="0" role="spinbutton" aria-labelledby="pickerWheelLabel0" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"></div></div>
+						<button type="button" class="wheel-step" data-wheel="0" data-change="1" aria-label="Aumentar horas">▼</button>
+					</div>
+<div class="wheel-column">
+						<label id="pickerWheelLabel1">Minutos</label>
+						<button type="button" class="wheel-step" data-wheel="1" data-change="-1" aria-label="Diminuir minutos">▲</button>
+						<div class="wheel-shell"><div class="wheel-scroll" id="pickerWheel1" tabindex="0" role="spinbutton" aria-labelledby="pickerWheelLabel1" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0"></div></div>
+						<button type="button" class="wheel-step" data-wheel="1" data-change="1" aria-label="Aumentar minutos">▼</button>
+					</div>
+<div class="wheel-column">
+						<label id="pickerWheelLabel2">Segundos</label>
+						<button type="button" class="wheel-step" data-wheel="2" data-change="-1" aria-label="Diminuir segundos">▲</button>
+						<div class="wheel-shell"><div class="wheel-scroll" id="pickerWheel2" tabindex="0" role="spinbutton" aria-labelledby="pickerWheelLabel2" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0"></div></div>
+						<button type="button" class="wheel-step" data-wheel="2" data-change="1" aria-label="Aumentar segundos">▼</button>
+					</div>
+				</div>
+				<p class="picker-help">Deslize o dedo ou role com o mouse. Você também pode clicar nos números ou utilizar as setas do teclado.</p>
+			</section>
+		</div>
+		<div class="picker-actions">
+			<button type="button" class="picker-cancel" id="pickerCancel">Cancelar</button>
+			<button type="button" class="btn-primary" id="pickerApply">Confirmar data</button>
+		</div>
+	</dialog>
 
 	<script>
 		const base62chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
@@ -885,6 +1003,116 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 		document.addEventListener('keydown', function (evento) {
 			if (evento.key === 'Escape' && document.getElementById('myModal').style.display === 'flex') fecharModal();
 		});
+
+		// Seletores de apresentação: mantêm os valores DD/MM/AAAA e HH:MM:SS usados pelos algoritmos.
+		(function () {
+			const $ = id => document.getElementById(id);
+			const dialog = $('iesproDateTimePicker'), dateInput = $('dataDigitada'), timeInput = $('horaDigitada');
+			const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+			const weekdays = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+			const now = () => new Date(), pad = n => String(n).padStart(2,'0');
+			const currentYear = now().getFullYear(), minYear = 1900, maxYear = Math.max(2100,currentYear+50);
+			const limits = [23,59,59], rowHeight = 40;
+			let mode = 'date', draft = {year:currentYear,month:0,day:1}, time = [0,0,0], opener = null;
+			const wheelNodes = limits.map((_,i) => $('pickerWheel'+i));
+			const daysIn = (y,m) => new Date(y,m+1,0).getDate();
+			const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
+			const formatDate = () => pad(draft.day)+'/'+pad(draft.month+1)+'/'+String(draft.year).padStart(4,'0');
+			const formatTime = () => time.map(pad).join(':');
+			const preview = () => { $('pickerPreview').textContent = mode === 'date' ? formatDate() : formatTime(); };
+			const option = (select,value,label) => {const el=document.createElement('option');el.value=String(value);el.textContent=label;select.append(el);};
+			months.forEach((m,i)=>option($('pickerMonth'),i,m));
+			for(let y=minYear;y<=maxYear;y++) option($('pickerYear'),y,String(y));
+			function setMonth(y,m) {
+				if(y<minYear||y>maxYear) return;
+				draft.year=y;draft.month=m;draft.day=Math.min(draft.day,daysIn(y,m));
+				drawCalendar();
+			}
+			function drawCalendar() {
+				const grid=$('pickerCalendar'), today=now();
+				$('pickerMonth').value=String(draft.month);$('pickerYear').value=String(draft.year);
+				$('pickerPrev').disabled=draft.year===minYear&&draft.month===0;
+				$('pickerNext').disabled=draft.year===maxYear&&draft.month===11;
+				grid.replaceChildren();
+				for(const w of weekdays){const e=document.createElement('span');e.className='calendar-week';e.textContent=w;grid.append(e);}
+				const start=new Date(draft.year,draft.month,1).getDay(), count=daysIn(draft.year,draft.month);
+				for(let i=0;i<start;i++){const e=document.createElement('span');e.setAttribute('aria-hidden','true');grid.append(e);}
+				for(let d=1;d<=count;d++){
+					const b=document.createElement('button');b.type='button';b.className='calendar-day';b.textContent=String(d);
+					b.setAttribute('aria-label',d+' de '+months[draft.month]+' de '+draft.year);
+					b.setAttribute('aria-pressed',String(d===draft.day));
+					if(today.getFullYear()===draft.year&&today.getMonth()===draft.month&&today.getDate()===d)b.classList.add('is-today');
+					b.addEventListener('click',()=>{draft.day=d;grid.querySelectorAll('.calendar-day').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));preview();});
+					grid.append(b);
+				}
+				preview();
+			}
+			function shiftMonth(delta) {
+				const d=new Date(draft.year,draft.month+delta,1);setMonth(d.getFullYear(),d.getMonth());
+			}
+			$('pickerMonth').addEventListener('change',()=>setMonth(draft.year,Number($('pickerMonth').value)));
+			$('pickerYear').addEventListener('change',()=>setMonth(Number($('pickerYear').value),draft.month));
+			$('pickerPrev').addEventListener('click',()=>shiftMonth(-1));
+			$('pickerNext').addEventListener('click',()=>shiftMonth(1));
+			function syncWheel(i) {
+				const el=wheelNodes[i], value=clamp(Math.round(el.scrollTop/rowHeight),0,limits[i]);
+				if(mode!=='time'||!dialog.open) return;
+				time[i]=value;el.setAttribute('aria-valuenow',String(value));el.setAttribute('aria-valuetext',pad(value));
+				for(const child of el.children) child.classList.toggle('is-current',Number(child.dataset.value)===value);
+				dialog.querySelectorAll('[data-wheel="'+i+'"]').forEach(b=>{b.disabled=Number(b.dataset.change)<0?value===0:value===limits[i];});
+				preview();
+			}
+			function moveWheel(i,v) {
+				const el=wheelNodes[i];el.scrollTop=clamp(v,0,limits[i])*rowHeight;syncWheel(i);
+			}
+			wheelNodes.forEach((wheel,i)=>{
+				for(let n=0;n<=limits[i];n++){
+					const item=document.createElement('div');item.className='wheel-number';item.dataset.value=String(n);item.textContent=pad(n);
+					item.addEventListener('click',()=>moveWheel(i,n));wheel.append(item);
+				}
+				wheel.addEventListener('scroll',()=>syncWheel(i),{passive:true});
+				wheel.addEventListener('keydown',e=>{
+					const steps={ArrowUp:1,ArrowDown:-1,PageUp:5,PageDown:-5};
+					if(e.key in steps){e.preventDefault();moveWheel(i,time[i]+steps[e.key]);}
+					else if(e.key==='Home'||e.key==='End'){e.preventDefault();moveWheel(i,e.key==='Home'?0:limits[i]);}
+				});
+			});
+			dialog.querySelectorAll('.wheel-step').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.wheel);moveWheel(i,time[i]+Number(b.dataset.change));}));
+			function openPicker(kind,source) {
+				mode=kind;opener=source;
+				$('pickerDate').hidden=kind!=='date';$('pickerTime').hidden=kind!=='time';
+				$('pickerTitle').textContent=kind==='date'?'Selecionar data':'Selecionar horário';
+				$('pickerSubtitle').textContent=kind==='date'?'Escolha o mês, o ano e o dia.':'Ajuste horas, minutos e segundos.';
+				$('pickerApply').textContent=kind==='date'?'Confirmar data':'Confirmar horário';
+				if(kind==='date'){
+					const t=now(), match=dateInput.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+					draft={year:clamp(t.getFullYear(),minYear,maxYear),month:t.getMonth(),day:t.getDate()};
+					if(match){const d=Number(match[1]),m=Number(match[2])-1,y=Number(match[3]);
+						if(y>=minYear&&y<=maxYear&&m>=0&&m<12&&d>=1&&d<=daysIn(y,m))draft={year:y,month:m,day:d};}
+					drawCalendar();dialog.showModal();$('pickerMonth').focus();
+				}else{
+					const match=timeInput.value.match(/^(\d{2}):(\d{2}):(\d{2})$/),t=now();
+					const existing=match?match.slice(1).map(Number):null;
+					time=existing&&existing.every((v,i)=>v>=0&&v<=limits[i])?existing:[t.getHours(),t.getMinutes(),t.getSeconds()];
+					const selected=time.slice();preview();dialog.showModal();selected.forEach((v,i)=>moveWheel(i,v));wheelNodes[0].focus({preventScroll:true});
+				}
+			}
+			$('openDatePicker').addEventListener('click',e=>openPicker('date',e.currentTarget));
+			$('openTimePicker').addEventListener('click',e=>openPicker('time',e.currentTarget));
+			[[dateInput,'date'],[timeInput,'time']].forEach(([input,kind])=>{
+				input.addEventListener('click',()=>openPicker(kind,input));
+				input.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();e.stopImmediatePropagation();openPicker(kind,input);}},true);
+			});
+			$('pickerClose').addEventListener('click',()=>dialog.close());
+			$('pickerCancel').addEventListener('click',()=>dialog.close());
+			dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+			dialog.addEventListener('close',()=>{if(opener)opener.focus({preventScroll:true});});
+			$('pickerApply').addEventListener('click',()=>{
+				if(mode==='date') dateInput.value=formatDate();
+				else {wheelNodes.forEach((_,i)=>syncWheel(i));timeInput.value=formatTime();}
+				dialog.close();
+			});
+		})();
 </script>
 </body>
 </html>
