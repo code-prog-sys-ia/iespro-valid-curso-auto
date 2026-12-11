@@ -669,6 +669,19 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 			.wheel-grid{gap:6px;}
 		}
 
+	
+		/* Botão de fechamento aprovado — rubi suave, com X branco. */
+		.picker-close,.modal__close {
+			display:grid;place-items:center;border-radius:11px;border:1px solid #df9da48a;
+			background:linear-gradient(145deg,#b74855 0%,#962f42 55%,#7a253b 100%);
+			color:#fff;box-shadow:0 3px 10px #46192865,inset 0 1px 0 #ffffff25;
+			cursor:pointer;transition:filter .15s,transform .15s;
+		}
+		.picker-close svg,.modal__close svg {width:17px;height:17px;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;fill:none;}
+		.picker-close:hover,.modal__close:hover {background:linear-gradient(145deg,#b74855 0%,#962f42 55%,#7a253b 100%);filter:brightness(1.12);transform:translateY(-1px);}
+		.picker-close:active,.modal__close:active {transform:scale(.95);}
+		.picker-close:focus-visible,.modal__close:focus-visible {outline:3px solid #ffd5dc;outline-offset:3px;}
+
 	</style>
 <script>
 		try { document.documentElement.dataset.theme = localStorage.getItem('iespro-certificados-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) {}
@@ -756,7 +769,7 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 			<p class="picker-kicker">IESPRO · Certificação institucional</p>
 			<h2 id="pickerTitle">Selecionar data</h2>
 			<p id="pickerSubtitle">Escolha o mês, o ano e o dia.</p>
-			<button type="button" class="picker-close" id="pickerClose" aria-label="Fechar seletor">×</button>
+			<button type="button" class="picker-close" id="pickerClose" aria-label="Fechar seletor" title="Fechar seletor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
 		</div>
 		<div class="picker-main">
 			<output class="picker-preview" id="pickerPreview" aria-live="polite"></output>
