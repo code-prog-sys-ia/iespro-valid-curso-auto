@@ -703,7 +703,13 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 
 	
 		/* Mantém o detalhe luminoso fora da linha de leitura do título. */
-		.topbar::after {top:-150px;}
+		.topbar::after {left:calc(50% - 70px);right:auto;top:-115px;}
+		@media(max-width:640px) {
+			.topbar::after {width:100px;height:100px;left:calc(50% - 50px);top:-75px;border-radius:15px;}
+		}
+		@media(max-width:420px) {
+			.topbar::after {width:70px;height:70px;left:calc(48% - 35px);top:-48px;border-radius:10px;}
+		}
 		.topbar__tag {color:#fff;text-shadow:0 1px 3px #102c4e,0 0 5px #102c4e70;}
 		@media(max-width:480px) {
 			.topbar__tag {max-width:115px;white-space:normal;line-height:1.25;}
