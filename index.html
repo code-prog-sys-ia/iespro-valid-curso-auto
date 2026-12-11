@@ -701,6 +701,14 @@ Meta tags de no-cache para evitar que o navegador do celular guarde versão anti
 		}
 		.picker-close:focus-visible {outline-color:#b4eaff;}
 
+	
+		/* Mantém o detalhe luminoso fora da linha de leitura do título. */
+		.topbar::after {top:-150px;}
+		.topbar__tag {color:#fff;text-shadow:0 1px 3px #102c4e,0 0 5px #102c4e70;}
+		@media(max-width:480px) {
+			.topbar__tag {max-width:115px;white-space:normal;line-height:1.25;}
+		}
+
 	</style>
 <script>
 		try { document.documentElement.dataset.theme = localStorage.getItem('iespro-certificados-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) {}
