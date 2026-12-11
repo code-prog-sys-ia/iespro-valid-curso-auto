@@ -16,6 +16,7 @@ Rótulos dos campos corrigidos para apontar para o input certo.
 Escape de HTML no nome do curso exibido no resultado (defesa contra injeção via parâmetro da URL).
 Remoção de script e marcação não utilizados (leitor de QR Code e caixa de mensagem mortos no código).
 Lógica de decodificação e validação do código mantida sem alterações.
+Meta tags de no-cache para evitar que o navegador do celular guarde versão antiga da página.
 -->
 
 <!DOCTYPE html>
@@ -23,6 +24,9 @@ Lógica de decodificação e validação do código mantida sem alterações.
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Expires" content="0">
 	<title>Validação de Certificado - IESPRO</title>
 	<style>
 		:root {
